@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de Filmes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topHeader">
+    <div class="topHeader_logo">
+      <img src="imagens/logo.jpg" alt="logoCinema">
+    </div>
+
+    <div class="topHeader_text">
+      <h1 class="topHeader_text_title">Projeto API Filmes</h1>  
+    </div>
+  </header>
+
+  <nav class="mainNav">
+
+    <h2 class="mainNav_subtitle">Gêneros: </h2>
+    <ul class="mainNav_generos">
+      <li><a href="#" data-id="12">Aventura</a></li>
+      <li><a href="#" data-id="28">Ação</a></li>
+      <li><a href="#" data-id="16">Animação</a></li>
+      <li><a href="#" data-id="35">Comédia</a></li>
+      <li><a href="#" data-id="80">Crime</a></li>
+      <li><a href="#" data-id="99">Documentário</a></li>
+      <li><a href="#" data-id="18">Drama</a></li>
+      <li><a href="#" data-id="10751">Família</a></li>
+      <li><a href="#" data-id="14">Fantasia</a></li>
+      <li><a href="#" data-id="36">História</a></li>
+      <li><a href="#" data-id="27">Terror</a></li>
+      <li><a href="#" data-id="10402">Música</a></li>
+      <li><a href="#" data-id="9648">Mistério</a></li>
+      <li><a href="#" data-id="10749">Romance</a></li>
+      <li><a href="#" data-id="878">Ficção Científica</a></li>
+  </ul>
+
+  </nav>
+
+  <main class="mainContent">
+
+    
+    <h2 class="mainContent_subtitle">Catálogo de Filmes</h2>
+    
+    
+
+    <div class="mainContent_search">
+      
+      <label for="tituloFilme" class="mainContent_label">Titulo: </label>
+      <input type="text" name="tituloFilme" placeholder="Digite o titulo do filme" id="tituloFilme">
+      <input type="button" value="Buscar" class="btn">
+      
+    </div>
+
+  
+    <!-- mostra os filmes -->
+    <section class="mainContent_filmes">
+      <!-- 
+
+        Exemplo de um card de filme renderizado:
+
+        <div class="mainContent_filmes_card">
+
+          <div class="mainContent_filmes_card_img">
+            <img src="https://image.tmdb.org/t/p/w300/abc.jpg" alt="Poster do filme Matrix">
+          </div>
+
+          <div class="mainContent_filmes_card_info">
+            <h3>Matrix</h3>
+            <span>21/05/1999</span>
+            <p>Um hacker descobre a verdade sobre a realidade e se junta à resistência.</p>
+            <a href="https://youtube.com/..." target="_blank" class="trailerBtn">🎬 Ver Trailer</a>
+          </div>
+
+        </div>
+
+        Caso não tenha resumo ou trailer:
+
+        <div class="mainContent_filmes_card_info">
+          <h3>Titulo do filme</h3>
+          <span>Data de lançamento</span>
+          <p class="cardAviso">Resumo não encontrado</p>
+          <p class="cardAviso">Trailer não encontrado</p>
+        </div>
+
+      -->
+    </section>
+    
+    <!-- para mostrar outros filmes, o conteudo aqui é criado dinamicamente com JS -->
+    <div class="pagination"></div>
+
+  </main>
+
+ 
+
+  <footer>
+    <p>Desenvolvido por Vitor Oliveira</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

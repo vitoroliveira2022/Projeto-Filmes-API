@@ -1,0 +1,279 @@
+:root{
+  --defaultGap: 2em;
+}
+
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body{
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: 10em max-content 1fr 2.5em;
+  min-height: 100vh;
+}
+
+.topHeader{
+    grid-column: 1 / -1; /* primeira grid_line até a ultima*/
+    grid-row: 1 / 2;
+    background-color: color-mix(in srgb, black, white 20%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topHeader_logo{
+  height: 100%;
+}
+.topHeader_logo img{
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  aspect-ratio: 16 / 9;
+  display: block;
+}
+
+.topHeader_text{
+  flex: 1; /*ocupa todo o espaço restante do container flex.*/
+  text-align: center;
+  min-width: max-content; /* largura minima para caber todo o conteudo*/
+  padding: 0 1em;
+}
+
+.topHeader_text_title{
+  color: white;
+  font-size: 1.6em;
+}
+
+.mainNav{
+    grid-column: 1 /-1;
+    grid-row: 2 / 3;
+}
+
+.mainNav_subtitle{
+  text-align: center;
+  margin-top: 1em;
+}
+
+.mainNav_generos{
+  display: flex;
+  flex-wrap: wrap;
+  list-style-type: none;
+  gap: var(--defaultGap);
+  justify-content: center;
+  margin: 2em 0;
+}
+
+.mainNav_generos a{
+  text-decoration: none;
+}
+
+.mainContent{
+  grid-column: 1 / -1;
+  grid-row: 3 / -2; /* terceira grid_line até a penultima */
+  background-color: aliceblue;
+  padding: 1em;
+  display: flex;
+  flex-direction: column;
+}
+
+.mainContent_subtitle{
+  text-align: center;
+}
+
+.mainContent_search{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--defaultGap);
+  margin-top: 2em;
+  align-items: center;
+}
+
+#tituloFilme{
+  padding: 1em 2em; 
+  border-radius: 5px;
+}
+
+.mainContent_search .btn{
+  padding: 1em 2em; 
+  border-radius: 5px;
+  transition: background-color 1s;
+  cursor: pointer;
+}
+
+.mainContent_search .btn:hover{
+  background-color: rgb(218, 214, 214);
+}
+
+.mainContent_label{
+  font-size: 1.5em;
+}
+
+.mainContent_filmes{
+  flex: 1; /* esse elemento pode aumentar e diminuir se puder, quero que ele cresça o que puder, 
+  pois é onde tenho o conteudo, o resto dos elementos irmãos não precisam (title, busca e paginação)*/
+  display: flex;
+  flex-direction: column;
+  margin-top: 3em;
+  gap: var(--defaultGap);
+}
+
+.mainContent_filmes_card{
+  flex: 1; /* todos os cards terão a mesma altura (column) dentro do container */
+  text-align: center;
+  border: 1px solid black;
+  border-radius: 5px;
+  padding: 1em;
+  display: flex;
+  flex-direction: column; /*div da imagem e informaçãos um embaixo do outro */
+  transition: transform 0.3s, background-color 1s;
+  transform: scale(1); /* valor padrão, declarei para entender melhor a transição*/
+  background-color: #121212; 
+  color: #f5f5f5;    
+}
+.mainContent_filmes_card:hover{
+  background-color: #8B0000; 
+  transform: scale(1.05);
+}
+
+.mainContent_filmes_card_img img{
+  width: 100%; 
+  aspect-ratio: 4 / 3; 
+  object-fit: contain; 
+  display: block;
+  margin-bottom: 1em;
+}
+
+.mainContent_filmes_card_info{
+  display: flex;
+  flex-direction: column;
+  gap: var(--defaultGap);
+  flex-grow: 1; /* ocupa o resto do espaço */
+}
+
+.mainContent_filmes_card_info h3{
+  font-size: 1.3em;
+  text-align: center;
+
+}
+.mainContent_filmes_card_info span{
+  text-align: center;
+  font-size: 1.15em;
+
+}
+.mainContent_filmes_card_info span::before{
+  content: 'Data de lançamento: ';
+}
+
+.mainContent_filmes_card_info p{
+  text-align: justify;
+  padding: 0 1em;
+}
+
+.mainContent_filmes_card_info p.cardAviso {
+  text-align: center;
+  font-style: italic;
+  margin-top: 1em;
+  color: #555;
+}
+
+.trailerBtn {
+  display: block;
+  margin-top: auto; /* vai colar na parte de baixo do card*/
+  padding: 0.8em 1.5em;
+  background-color: #dc3545;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.trailerBtn:hover {
+  background-color: #c82333;
+}
+
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 1em;
+  margin-top: 3.5em;
+  margin-bottom: 1em;
+}
+
+.pagination button {
+  padding: 1em 1.5em;
+  border: 1px solid #ccc;
+  background-color: white;
+  cursor: pointer;
+  border-radius: 4px;
+  font-weight: bold;
+  transition: background-color .5s;
+}
+
+.pagination button:hover {
+  background-color: #e0e0e0;
+}
+
+.pagination button.pagAtual {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+footer{
+  grid-column: 1 / -1; /* primeira até a ultima grid_line*/
+  grid-row: -2 / -1; /* penultima até ultima grid_line*/
+  background-color: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  padding: 2.5em 0em;
+}
+
+@media screen and (min-width: 40em) {
+  /* mudando a direção do containerFlex*/
+  .mainContent_filmes{
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* aqui eu deixei o maximo de largura 50% - o gap, e coloquei para nascer ja com essa largura, 
+  ai fica fixo para ter dois cards*/
+  .mainContent_filmes_card {
+    max-width: calc(50% - var(--defaultGap));
+    flex-basis: calc(50% - var(--defaultGap)); 
+  }
+
+   .mainContent_search{
+    flex-direction: row;
+  }
+}
+
+@media screen and (min-width: 60em) {
+  /* 3 cards*/
+  
+  .mainContent_filmes_card {
+    max-width: calc(33.33% - var(--defaultGap));
+    flex-basis: calc(33.33% - var(--defaultGap)); 
+  }
+
+}
+
+@media screen and (min-width: 80em) {
+
+  /* 4 cards */
+  .mainContent_filmes_card {
+    max-width: calc(25% - var(--defaultGap));
+    flex-basis: calc(25% - var(--defaultGap)); 
+  }
+
+}
